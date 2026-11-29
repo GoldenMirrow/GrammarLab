@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
 	
 	
 	
-    private static final String GEMINI_API_KEY = "AIzaSyDv8hC0WsUBSa3maqGu25OXDZMGmoJiVSo";
+    private static final String GEMINI_API_KEY = "Your Gemini api key";
 	
 	/**~~~~~~~~~~~~~~~~~~~~~~~~~
 	CARGA DE LA FUENTE DE LETRAS

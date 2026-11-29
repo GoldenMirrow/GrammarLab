@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+ 
+    <!-- Capa de color negro encima -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#80FA8072" /> <!-- Negro semi-transparente -->
+        </shape>
+    </item>
+	   <!-- Imagen de fondo -->
+    <item>
+        <bitmap
+            android:src="@drawable/principal"
+            android:gravity="center" />
+    </item>
+</layer-list>

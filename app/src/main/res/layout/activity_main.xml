@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+	android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="14dp"
+    android:background="@drawable/fondo">
+	
+	<!-- Bottom navigation bar (single file) -->
+	<LinearLayout
+		android:id="@+id/bottomBar"
+		android:layout_width="match_parent"
+		android:layout_height="56dp"
+		android:layout_alignParentBottom="true"
+		android:orientation="horizontal"
+		android:padding="6dp"
+		android:background="@drawable/tema"
+		android:gravity="center">
+
+		<Button
+			android:id="@+id/btnNavPrincipal"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:background="@android:color/transparent"
+			android:text="Principal"
+			android:textColor="#ffffff"
+			android:padding="6dp"/>
+
+		<Button
+			android:id="@+id/btnNavEpist"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:background="@android:color/transparent"
+			android:text="Epistemología"
+			android:textColor="#ffffff"
+			android:padding="6dp"/> 
+
+		<Button
+			android:id="@+id/btnNavDicc"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:background="@android:color/transparent"
+			android:text="Diccionario"
+			android:textColor="#ffffff"
+			android:padding="6dp"/> 
+
+	</LinearLayout>
+	
+	<!-- Header -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="8dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Analizador sintáctico, Epistemología y Diccionario" 
+            android:textColor="#00000000"
+            android:textSize="16sp"/>
+    </LinearLayout> 
+
+    <!-- Scroll container for content -->
+	<ScrollView
+		android:id="@+id/scroll"
+		android:layout_below="@id/header"
+		android:layout_alignParentTop="true"
+		android:layout_above="@id/bottomBar"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/contentRoot"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Single layout containing Principal and Epistemologia stacked (we show/hide) -->
+            <LinearLayout
+                android:id="@+id/singleContainer"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Principal area -->
+                <LinearLayout
+                    android:id="@+id/layoutPrincipal"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    android:padding="8dp"
+					android:textColor="#ffffff"
+                    android:background="@drawable/scroll">
+
+                    <TextView 
+						android:text="Principal — Análisis sintáctico" 
+						android:textColor="#e6eef8"
+						android:textSize="24sp"
+						android:layout_marginBottom="8dp"
+						android:layout_height="wrap_content"
+						android:layout_width="wrap_content"/>
+
+                    <EditText
+                        android:id="@+id/inputPrincipal"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:hint="Escribe una oración (ej: Mi perro ladra fuerte)"
+						android:textColorHint="#ffffff"
+						android:gravity="top"
+                        android:background="#0f1724"
+                        android:textColor="#e6eef8"
+                        android:padding="10dp"/>
+
+                    <Button
+                        android:id="@+id/btnAnalizarPrincipal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Analizar sintácticamente"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/border"
+                        android:textColor="#ffffff"/>
+
+                    <TextView
+                        android:id="@+id/resultPrincipal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:padding="10dp"
+                        android:background="#0f1724"
+                        android:textColor="#e6eef8"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <!-- Epistemología area -->
+                <LinearLayout
+                    android:id="@+id/layoutEpistemologia"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:padding="8dp"
+                    android:layout_marginTop="12dp"
+				    android:textColor="#ffffff"
+                    android:background="@drawable/scroll">
+
+                    <TextView 
+						android:text="Epistemología / Etimología" 
+						android:textColor="#e6eef8" 
+						android:textSize="24sp" 
+						android:layout_marginBottom="8dp"
+						android:layout_height="wrap_content"
+						android:layout_width="wrap_content"/>
+
+                    <EditText
+                        android:id="@+id/inputEpist"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Introduce una palabra (ej: conocimiento)"
+                     	android:textColorHint="#ffffff"
+						android:background="#ff000000"
+                        android:textColor="#ffffff"
+                        android:padding="10dp"/>
+
+                    <Button
+                        android:id="@+id/btnAnalizarEpist"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Consultar"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/border"
+                        android:textColor="#ffffff"/>
+
+                    <TextView
+                        android:id="@+id/resultEpist"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:padding="10dp"
+                        android:background="#0f1724"
+                        android:textColor="#e6eef8"
+                        android:visibility="gone"/>
+                </LinearLayout>
+				
+				<!-- Diccionario area -->
+                <LinearLayout
+                    android:id="@+id/layoutDiccionario"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:padding="8dp"
+                    android:layout_marginTop="12dp"
+				    android:textColor="#ffffff"
+                    android:background="@drawable/scroll">
+
+                    <TextView 
+						android:text="Diccionario" 
+						android:textColor="#e6eef8" 
+						android:textSize="24sp" 
+						android:layout_marginBottom="8dp"
+						android:layout_height="wrap_content"
+						android:layout_width="wrap_content"/>
+
+                    <EditText
+                        android:id="@+id/inputDicc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Introduce una palabra (ej: sintaxis)"
+                        android:textColorHint="#ffffff"
+						android:background="#ff000000"
+                        android:textColor="#ffffff"
+                        android:padding="10dp"/>
+
+                    <Button
+                        android:id="@+id/btnAnalizarDicc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Consultar"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/border"
+                        android:textColor="#ffffff"/>
+
+                    <TextView
+                        android:id="@+id/resultDicc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:padding="10dp"
+                        android:background="#0f1724"
+                        android:textColor="#e6eef8"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>
